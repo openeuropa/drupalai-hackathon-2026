@@ -1,0 +1,51 @@
+# Main wizard form.
+ai_content_preparation_wizard.wizard:
+  path: '/admin/content/preparation-wizard'
+  defaults:
+    _form: '\Drupal\ai_content_preparation_wizard\Form\ContentPreparationWizardForm'
+    _title: 'Content Preparation Wizard'
+  requirements:
+    _permission: 'access content preparation wizard'
+  options:
+    _admin_route: TRUE
+
+# Settings form.
+ai_content_preparation_wizard.settings:
+  path: '/admin/config/content/content-preparation-wizard'
+  defaults:
+    _form: '\Drupal\ai_content_preparation_wizard\Form\SettingsForm'
+    _title: 'Content Preparation Wizard Settings'
+  requirements:
+    _permission: 'administer content preparation wizard'
+  options:
+    _admin_route: TRUE
+
+# AJAX endpoint for regenerating the content plan (Drupal AJAX).
+ai_content_preparation_wizard.regenerate_plan:
+  path: '/admin/content/preparation-wizard/regenerate-plan'
+  defaults:
+    _controller: '\Drupal\ai_content_preparation_wizard\Controller\WizardAjaxController::regeneratePlan'
+  requirements:
+    _permission: 'access content preparation wizard'
+  options:
+    _admin_route: TRUE
+
+# JSON endpoint for regenerating the content plan (JavaScript fetch).
+ai_content_preparation_wizard.regenerate_plan_json:
+  path: '/admin/content/preparation-wizard/regenerate-plan-json'
+  defaults:
+    _controller: '\Drupal\ai_content_preparation_wizard\Controller\WizardAjaxController::regeneratePlanJson'
+  requirements:
+    _permission: 'access content preparation wizard'
+  options:
+    _admin_route: TRUE
+
+# AJAX endpoint for async plan generation (called from Step 2).
+ai_content_preparation_wizard.generate_plan_async:
+  path: '/admin/content/preparation-wizard/generate-plan'
+  defaults:
+    _controller: '\Drupal\ai_content_preparation_wizard\Controller\WizardAjaxController::generatePlanAsync'
+  requirements:
+    _permission: 'access content preparation wizard'
+  options:
+    _admin_route: TRUE
