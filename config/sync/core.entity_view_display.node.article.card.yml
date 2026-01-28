@@ -1,0 +1,35 @@
+uuid: 7cb02275-43ba-447b-b87c-24796273e33b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.article.field_ai_reasoning
+    - field.field.node.article.field_ai_score
+    - field.field.node.article.field_editorial_description
+    - field.field.node.article.field_editorial_score
+    - field.field.node.article.field_editorial_source
+    - field.field.node.article.field_editorial_subject
+    - field.field.node.article.field_formatted_description
+    - node.type.article
+  module:
+    - user
+id: node.article.card
+targetEntityType: node
+bundle: article
+mode: card
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_ai_reasoning: true
+  field_ai_score: true
+  field_editorial_description: true
+  field_editorial_score: true
+  field_editorial_source: true
+  field_editorial_subject: true
+  field_formatted_description: true
+  search_api_excerpt: true

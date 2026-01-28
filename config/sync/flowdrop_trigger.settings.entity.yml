@@ -1,0 +1,13 @@
+_core:
+  default_config_hash: ux1NKVnlrC_mWyx72Ba78KnlScjtWs0K0PdzXMDAeo4
+enabled: true
+allowed_event_types:
+  - entity.insert
+  - entity.delete
+  - entity.update
+  - entity.presave
+allowed_entity_types:
+  - node
+allowed_bundles:
+  - 'node:article'
+log_entity_changes: true
