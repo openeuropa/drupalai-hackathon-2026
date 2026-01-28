@@ -1,0 +1,675 @@
+component_context:
+  block:
+    enabled: 1
+    data: |
+      block.events_block:
+        id: block.events_block
+        name: 'Events Feed'
+        description: 'Displays a chronological feed of upcoming or past events with metadata such as date and location.'
+      block.system_branding_block:
+        id: block.system_branding_block
+        name: 'Site branding'
+        description: 'Renders site identity elements such as logo and site name used across the theme header.'
+      block.system_breadcrumb_block:
+        id: block.system_breadcrumb_block
+        name: Breadcrumbs
+        description: 'Shows the current page path as a breadcrumb trail to aid site navigation and context.'
+      block.system_menu_block.footer:
+        id: block.system_menu_block.footer
+        name: Footer
+        description: 'Renders a configurable footer menu; typically used for secondary site navigation links.'
+      block.system_menu_block.main:
+        id: block.system_menu_block.main
+        name: 'Main navigation'
+        description: 'Displays the primary site navigation menu used in the site header or navigation region.'
+      block.system_powered_by_block:
+        id: block.system_powered_by_block
+        name: 'Powered by Drupal'
+        description: 'Small attribution block that displays the platform or vendor branding, typically shown in the footer.'
+  sdc:
+    enabled: 1
+    data: |
+      sdc.bcl_canvas.bcl-accordion:
+        id: sdc.bcl_canvas.bcl-accordion
+        name: 'BCL Accordion'
+        description: 'A vertically stacked set of collapsible items with optional global expand/collapse controls. Use for grouping related content where only one or a few sections are visible at a time.'
+        group: BCL
+        props:
+          title:
+            name: Heading
+            description: 'Main heading text for the accordion; displayed above the list of items.'
+            type: string
+            default: ''
+          title_tag:
+            name: 'Heading level'
+            description: 'HTML heading tag used for the title (for proper document structure and accessibility).'
+            type: string
+            default: ''
+            enum:
+              - h2
+              - h3
+              - h4
+              - h5
+              - h6
+          title_link:
+            name: 'Heading link (URL)'
+            description: 'Optional URL applied to the title so the heading acts as a link to another page or anchor.'
+            type: string
+            default: ''
+          flush:
+            name: 'Flush style'
+            description: 'If true, removes outer borders and rounded corners for a flush, list-like appearance.'
+            type: boolean
+            default: ''
+          open_item:
+            name: 'Initially open item (0 = none)'
+            description: 'Index of the item that should be opened on initial render; use 0 for none.'
+            type: number
+            default: ''
+          expand_button_label:
+            name: "'Expand all' label"
+            description: 'Text for the control that expands all accordion items when provided.'
+            type: string
+            default: ''
+          expand_button_variant:
+            name: "'Expand all' variant"
+            description: 'Visual variant applied to the expand control to match design system color schemes.'
+            type: string
+            default: ''
+            enum:
+              - primary
+              - secondary
+              - success
+              - danger
+              - warning
+              - info
+              - light
+              - dark
+          collapse_button_label:
+            name: "'Collapse all' label"
+            description: 'Text for the control that collapses all accordion items when provided.'
+            type: string
+            default: ''
+          collapse_button_variant:
+            name: "'Collapse all' variant"
+            description: 'Visual variant applied to the collapse control to match design system color schemes.'
+            type: string
+            default: ''
+            enum:
+              - primary
+              - secondary
+              - success
+              - danger
+              - warning
+              - info
+              - light
+              - dark
+          item1_title:
+            name: 'Item 1 title'
+            description: 'Title text for the first accordion item.'
+            type: string
+            default: ''
+          item1_content:
+            name: 'Item 1 content (HTML allowed)'
+            description: 'HTML content rendered inside the first accordion panel; supports markup for rich content.'
+            type: string
+            default: ''
+          item1_stay_open:
+            name: 'Item 1 stay open'
+            description: 'If true, keeps item 1 open when other items are toggled (useful for independent panels).'
+            type: boolean
+            default: ''
+          item2_title:
+            name: 'Item 2 title'
+            description: 'Title text for the second accordion item.'
+            type: string
+            default: ''
+          item2_content:
+            name: 'Item 2 content (HTML allowed)'
+            description: 'HTML content rendered inside the second accordion panel; supports markup for rich content.'
+            type: string
+            default: ''
+          item2_stay_open:
+            name: 'Item 2 stay open'
+            description: 'If true, keeps item 2 open when other items are toggled.'
+            type: boolean
+            default: ''
+          item3_title:
+            name: 'Item 3 title'
+            description: 'Title text for the third accordion item.'
+            type: string
+            default: ''
+          item3_content:
+            name: 'Item 3 content (HTML allowed)'
+            description: 'HTML content rendered inside the third accordion panel; supports markup for rich content.'
+            type: string
+            default: ''
+          item3_stay_open:
+            name: 'Item 3 stay open'
+            description: 'If true, keeps item 3 open when other items are toggled.'
+            type: boolean
+            default: ''
+          item4_title:
+            name: 'Item 4 title'
+            description: 'Title text for the fourth accordion item.'
+            type: string
+            default: ''
+          item4_content:
+            name: 'Item 4 content (HTML allowed)'
+            description: 'HTML content rendered inside the fourth accordion panel; supports markup for rich content.'
+            type: string
+            default: ''
+          item4_stay_open:
+            name: 'Item 4 stay open'
+            description: 'If true, keeps item 4 open when other items are toggled.'
+            type: boolean
+            default: ''
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-date-block:
+        id: sdc.bcl_canvas.bcl-date-block
+        name: 'BCL Date Block'
+        description: 'Displays a date or short date-related summary in a stylized block, often used in event lists or cards.'
+        group: BCL
+        props:
+          content:
+            name: Content
+            description: 'Formatted date string or HTML that represents the date information to show in the block.'
+            type: string
+            default: ''
+        slots: 'No slots: date is supplied via the content prop.'
+      sdc.bcl_canvas.bcl-file-file-translations:
+        id: sdc.bcl_canvas.bcl-file-file-translations
+        name: 'BCL File Translations'
+        description: 'Provides download links and metadata for a file available in multiple languages. Each language entry shows title, language label, meta (size/type) and a download URL.'
+        group: BCL
+        props:
+          id:
+            name: 'Collapse id'
+            description: 'Unique identifier for any collapsible container used to show/hide the translations list.'
+            type: string
+            default: ''
+          label:
+            name: 'Toggle label'
+            description: 'Label text for the control that toggles visibility of the translations list.'
+            type: string
+            default: ''
+          lang1_title:
+            name: 'Language 1 title'
+            description: 'Human-readable title for the first language version (e.g., "English PDF").'
+            type: string
+            default: ''
+          lang1_language:
+            name: 'Language 1 label'
+            description: 'Short language label or code for the first translation (e.g., "EN").'
+            type: string
+            default: ''
+          lang1_meta:
+            name: 'Language 1 meta (size/type)'
+            description: 'Supplementary metadata such as file size and type for the first translation.'
+            type: string
+            default: ''
+          lang1_url:
+            name: 'Language 1 download URL'
+            description: 'Direct URL for downloading the first language version of the file.'
+            type: string
+            default: ''
+          lang2_title:
+            name: 'Language 2 title'
+            description: 'Human-readable title for the second language version.'
+            type: string
+            default: ''
+          lang2_language:
+            name: 'Language 2 label'
+            description: 'Short language label or code for the second translation.'
+            type: string
+            default: ''
+          lang2_meta:
+            name: 'Language 2 meta (size/type)'
+            description: 'Supplementary metadata such as file size and type for the second translation.'
+            type: string
+            default: ''
+          lang2_url:
+            name: 'Language 2 download URL'
+            description: 'Direct URL for downloading the second language version of the file.'
+            type: string
+            default: ''
+          lang3_title:
+            name: 'Language 3 title'
+            description: 'Human-readable title for the third language version.'
+            type: string
+            default: ''
+          lang3_language:
+            name: 'Language 3 label'
+            description: 'Short language label or code for the third translation.'
+            type: string
+            default: ''
+          lang3_meta:
+            name: 'Language 3 meta (size/type)'
+            description: 'Supplementary metadata such as file size and type for the third translation.'
+            type: string
+            default: ''
+          lang3_url:
+            name: 'Language 3 download URL'
+            description: 'Direct URL for downloading the third language version of the file.'
+            type: string
+            default: ''
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-fixed-content-banner:
+        id: sdc.bcl_canvas.bcl-fixed-content-banner
+        name: 'BCL Fixed Content Banner'
+        description: 'Static content banner that renders fixed HTML or markup supplied directly in the component template. Not configurable via props; use for persistent promotional, informational, or call-to-action content that must remain identical across placements.'
+        group: BCL
+        props: 'No props'
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-fixed-footer:
+        id: sdc.bcl_canvas.bcl-fixed-footer
+        name: 'BCL Fixed Footer'
+        description: 'Static EC-style footer component that renders site‑wide footer content (copyright, links, and utilities) following BCL styling. Not configurable via props; markup and links are provided in the component template.'
+        group: BCL
+        props: 'No props'
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-fixed-header:
+        id: sdc.bcl_canvas.bcl-fixed-header
+        name: 'BCL Fixed Header'
+        description: 'Static EC-style header with mega menu; non-configurable component providing the global site header including brand area, navigation toggle, and responsive mega-navigation regions. Layout and markup are defined in the component template; props are not supported.'
+        group: BCL
+        props: 'No props'
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-form-input:
+        id: sdc.bcl_canvas.bcl-form-input
+        name: 'BCL Form Input'
+        description: 'Accessible input control wrapper supporting different input types, validation states and layout options. Use for single-line inputs, checkboxes and radios when combined with proper input_type.'
+        group: BCL
+        props:
+          id:
+            name: Id
+            description: 'Unique element id for the input control to associate labels and helper text.'
+            type: string
+            default: ''
+          input_type:
+            name: 'Input Type'
+            description: 'Type attribute of the underlying input (e.g., text, email, checkbox, radio).'
+            type: string
+            default: ''
+          label:
+            name: Label
+            description: 'Visible label text for the input; required for accessible forms.'
+            type: string
+            default: ''
+          required:
+            name: Required
+            description: 'If true, renders the input as required and can add visual indicators for users.'
+            type: boolean
+            default: ''
+          checked:
+            name: Checked
+            description: 'For checkbox or radio inputs, indicates whether the control is initially checked.'
+            type: boolean
+            default: ''
+          hidden_label:
+            name: 'Hidden Label'
+            description: 'If true, visually hides the label while keeping it available to screen readers.'
+            type: boolean
+            default: ''
+          disabled:
+            name: Disabled
+            description: 'If true, disables the input making it non-interactive and styling it accordingly.'
+            type: boolean
+            default: ''
+          readonly:
+            name: Readonly
+            description: 'If true, makes the input read-only so value cannot be edited but can be copied.'
+            type: boolean
+            default: ''
+          invalid:
+            name: Invalid
+            description: 'If true, marks the control as invalid to show error styling and ARIA state changes.'
+            type: boolean
+            default: ''
+          valid:
+            name: Valid
+            description: 'If true, marks the control as valid to show success styling and ARIA state changes.'
+            type: boolean
+            default: ''
+          invalid_feedback:
+            name: 'Invalid Feedback'
+            description: 'Error message text shown when the input is in an invalid state.'
+            type: string
+            default: ''
+          valid_feedback:
+            name: 'Valid Feedback'
+            description: 'Confirmation text shown when the input is in a valid state.'
+            type: string
+            default: ''
+          floating:
+            name: Floating
+            description: 'If true, uses floating label styling where label overlays the input until focus or value is present.'
+            type: boolean
+            default: ''
+          helper_text:
+            name: 'Helper Text'
+            description: 'Short helper or hint text shown below the input for additional guidance.'
+            type: string
+            default: ''
+          helper_text_id:
+            name: 'Helper Text Id'
+            description: 'Id applied to helper text for aria-describedby relationships.'
+            type: string
+            default: ''
+          placeholder:
+            name: Placeholder
+            description: 'Placeholder text displayed when the input has no value; not a substitute for a label.'
+            type: string
+            default: ''
+          horizontal:
+            name: Horizontal
+            description: 'If true, renders the label and input in a horizontal (side-by-side) layout.'
+            type: boolean
+            default: ''
+          horizontal_class:
+            name: 'Horizontal Class'
+            description: 'Custom CSS class applied to the horizontal layout container for additional control.'
+            type: string
+            default: ''
+          horizontal_label_class:
+            name: 'Horizontal Label Class'
+            description: 'Custom CSS class applied to the label when using horizontal layout.'
+            type: string
+            default: ''
+          switch:
+            name: Switch
+            description: 'If true and input_type supports it, renders a switch-style control instead of a checkbox.'
+            type: boolean
+            default: ''
+          toggle:
+            name: Toggle
+            description: 'If true, renders the input as a toggle control with optional variants.'
+            type: boolean
+            default: ''
+          toggle_variant:
+            name: 'Toggle Variant'
+            description: 'Visual variant applied to toggle controls to match design system color schemes.'
+            type: string
+            default: ''
+          remove_wrapper:
+            name: 'Remove Wrapper'
+            description: 'If true, removes the default input wrapper when you need to render a raw input element.'
+            type: boolean
+            default: ''
+        slots: 'No slots: input content is configured via props; label and helper text are prop-driven.'
+      sdc.bcl_canvas.bcl-icon:
+        id: sdc.bcl_canvas.bcl-icon
+        name: 'BCL Icon'
+        description: 'Renders a single icon from a sprite or icon set with configurable size and transformations. Useful for decorative or informative icons that are accessible when accompanied by text or aria-labels.'
+        group: BCL
+        props:
+          name:
+            name: Name
+            description: 'Logical icon identifier used to select which glyph to render from the sprite or icon set.'
+            type: string
+            default: ''
+            enum:
+              - arrow-right
+              - arrow-left
+              - arrow-up
+              - arrow-down
+              - chevron-left
+              - chevron-right
+              - chevron-up
+              - chevron-down
+              - caret-up-fill
+              - caret-down-fill
+              - check
+              - x
+              - info
+              - question-circle
+              - exclamation-triangle-fill
+              - plus-lg
+              - dash-lg
+              - search
+              - link
+              - upload
+              - download
+              - calendar
+              - envelope
+              - cloud-arrow-up
+              - cloud-arrow-down
+          size:
+            name: Size
+            description: 'Size token for the icon controlling its rendered dimensions; supports responsive tokens.'
+            type: string
+            default: ''
+            enum:
+              - 2xs
+              - xs
+              - s
+              - m
+              - l
+              - xl
+              - 2xl
+              - fluid
+          transformation:
+            name: Transformation
+            description: 'Optional transformation applied to the icon such as rotation or flip for presentational use.'
+            type: string
+            default: ''
+            enum:
+              - rotate-90
+              - rotate-180
+              - rotate-270
+              - flip-horizontal
+              - flip-vertical
+        slots: 'No slots: icon is defined entirely by props and used inline with text or controls.'
+      sdc.bcl_canvas.bcl-link:
+        id: sdc.bcl_canvas.bcl-link
+        name: 'BCL Link'
+        description: 'A customizable text link component supporting Bootstrap color variants and optional leading or trailing icons. Use for inline navigation or actions where a styled anchor is needed.'
+        group: BCL
+        props:
+          label:
+            name: Label
+            description: 'Visible link text displayed to users; keep concise and descriptive.'
+            type: string
+            default: ''
+          path:
+            name: URL
+            description: 'Destination URL for the link; can be external or internal.'
+            type: string
+            default: ''
+          id:
+            name: 'Element id'
+            description: 'Optional id attribute for the anchor element for scripting or accessibility hooks.'
+            type: string
+            default: ''
+          disabled:
+            name: Disabled
+            description: 'If true, visually disables the link and prevents pointer interaction.'
+            type: boolean
+            default: ''
+          standalone:
+            name: 'Standalone style'
+            description: 'If true, applies styling that separates the link from surrounding text (e.g., block link styles).'
+            type: boolean
+            default: ''
+          icon_name:
+            name: 'Icon name'
+            description: 'Optional icon identifier to render alongside the link label for visual context.'
+            type: string
+            default: ''
+          icon_position:
+            name: 'Icon position'
+            description: 'Position of the icon relative to the label; choose before or after.'
+            type: string
+            default: ''
+            enum:
+              - after
+              - before
+          remove_icon_spacers:
+            name: 'Remove icon spacing'
+            description: 'If true, removes default spacing around the icon for tighter layout control.'
+            type: boolean
+            default: ''
+        slots: 'No slots: label and icon are provided through props rather than named child slots.'
+      sdc.bcl_canvas.bcl-project-status:
+        id: sdc.bcl_canvas.bcl-project-status
+        name: 'BCL Project Status'
+        description: 'Displays a concise project status summary including status text, optional badge, and timeline dates with progress. Useful for dashboards and project lists.'
+        group: BCL
+        props:
+          label:
+            name: Label
+            description: 'Short descriptive label for the project or status item.'
+            type: string
+            default: ''
+          status:
+            name: Status
+            description: 'Primary status text (e.g., "In progress", "Completed") used to indicate current state.'
+            type: string
+            default: ''
+          badge:
+            name: Badge
+            description: 'Small visual badge or tag to emphasize status or priority (e.g., "Delayed", "On track").'
+            type: string
+            default: ''
+          start_date:
+            name: 'Start Date'
+            description: 'Formatted start date string for the project timeline.'
+            type: string
+            default: ''
+          start_label:
+            name: 'Start Label'
+            description: 'Label text associated with the start date (e.g., "Started").'
+            type: string
+            default: ''
+          end_date:
+            name: 'End Date'
+            description: 'Formatted end date string for the project timeline or expected completion.'
+            type: string
+            default: ''
+          end_label:
+            name: 'End Label'
+            description: 'Label text associated with the end date (e.g., "Due").'
+            type: string
+            default: ''
+          progress:
+            name: Progress
+            description: 'Numeric or textual progress indicator (percentage or descriptive text) showing completion level.'
+            type: string
+            default: ''
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-rich-text:
+        id: sdc.bcl_canvas.bcl-rich-text
+        name: 'BCL Rich Text'
+        description: 'Renders supplied rich HTML as‑is, preserving markup, inline styles and links. Intended for trusted content only; ensure input is sanitized before rendering to prevent cross‑site scripting (XSS).'
+        group: BCL
+        props:
+          content:
+            name: 'Content (HTML allowed)'
+            description: >-
+              HTML content to be rendered by the component. Supports basic structural and
+              inline markup (headings, paragraphs, lists, anchors, images, emphasis, and
+              strong). This field is treated as trusted content by the renderer and will not
+              be automatically sanitized; sanitize or validate any user-supplied input
+              upstream to prevent cross-site scripting (XSS). Intended for short-to-medium
+              promotional or informational content and calls-to-action. Avoid scripts,
+              inline event handlers, and untrusted markup.
+            type: string
+            default: ''
+        slots: 'No slots'
+      sdc.bcl_canvas.bcl-textarea:
+        id: sdc.bcl_canvas.bcl-textarea
+        name: 'BCL Textarea'
+        description: 'Multi-line text input with support for validation, helper text, and horizontal layouts. Use for longer user input like comments or descriptions.'
+        group: BCL
+        props:
+          id:
+            name: Id
+            description: 'Unique id for the textarea enabling label and helper associations.'
+            type: string
+            default: ''
+          label:
+            name: Label
+            description: 'Visible label text describing the purpose of the textarea.'
+            type: string
+            default: ''
+          required:
+            name: Required
+            description: 'If true, marks the textarea as required and may add visual indicators.'
+            type: boolean
+            default: ''
+          disabled:
+            name: Disabled
+            description: 'If true, disables the textarea and prevents user input.'
+            type: boolean
+            default: ''
+          readonly:
+            name: Readonly
+            description: 'If true, renders the textarea as read-only so content cannot be edited.'
+            type: boolean
+            default: ''
+          invalid:
+            name: Invalid
+            description: 'If true, applies error styling and ARIA invalid state for validation errors.'
+            type: boolean
+            default: ''
+          valid:
+            name: Valid
+            description: 'If true, applies success styling to indicate a valid state.'
+            type: boolean
+            default: ''
+          invalid_feedback:
+            name: 'Invalid Feedback'
+            description: 'Error message displayed when the textarea is invalid.'
+            type: string
+            default: ''
+          valid_feedback:
+            name: 'Valid Feedback'
+            description: 'Confirmation message displayed when the textarea is valid.'
+            type: string
+            default: ''
+          helper_text:
+            name: 'Helper Text'
+            description: 'Supplementary hint or instructions displayed beneath the textarea.'
+            type: string
+            default: ''
+          helper_text_id:
+            name: 'Helper Text Id'
+            description: 'Id used to link helper text to the textarea via aria-describedby.'
+            type: string
+            default: ''
+          hidden_label:
+            name: 'Hidden Label'
+            description: 'If true, visually hides the label while keeping it available to screen readers.'
+            type: boolean
+            default: ''
+          text:
+            name: Text
+            description: 'Initial or current value for the textarea; may include line breaks.'
+            type: string
+            default: ''
+          rows:
+            name: Rows
+            description: 'Number of visible text rows to render by default; affects the textarea height.'
+            type: string
+            default: ''
+          floating:
+            name: Floating
+            description: 'If true, uses a floating label style for the textarea.'
+            type: boolean
+            default: ''
+          horizontal:
+            name: Horizontal
+            description: 'If true, renders label and textarea in a horizontal side-by-side layout.'
+            type: boolean
+            default: ''
+          horizontal_class:
+            name: 'Horizontal Class'
+            description: 'Custom css class applied to the horizontal layout container for fine-grained styling.'
+            type: string
+            default: ''
+          horizontal_label_class:
+            name: 'Horizontal Label Class'
+            description: 'Custom css class applied to the label when using horizontal layout.'
+            type: string
+            default: ''
+        slots: 'No slots: content and labels are controlled entirely via props.'

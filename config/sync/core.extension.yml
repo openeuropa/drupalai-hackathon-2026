@@ -2,16 +2,21 @@ _core:
   default_config_hash: 4GIX5Esnc_umpXUBj4IIocRX7Mt5fPhm4AgXfE3E56E
 module:
   ai: 0
+  ai_agents: 0
+  ai_image_alt_text: 0
   ai_provider_amazeeio: 0
+  ai_search: 0
   announcements_feed: 0
   automated_cron: 0
   automatic_updates: 0
   autosave_form: 0
+  bcl_bridge: 0
   big_pipe: 0
   block: 0
   bpmn_io: 0
   breakpoint: 0
   canvas: 0
+  canvas_ai: 0
   captcha: 0
   ckeditor5: 0
   coffee: 0
@@ -47,6 +52,7 @@ module:
   friendlycaptcha: 0
   gin_login: 0
   gin_toolbar: 0
+  hackaton_ai: 0
   honeypot: 0
   image: 0
   inline_form_errors: 0
@@ -84,6 +90,8 @@ module:
   sam: 0
   scheduler: 0
   scheduler_content_moderation_integration: 0
+  search_api: 0
+  seo_audit: 0
   svg_image: 0
   symfony_mailer_lite: 0
   system: 0
@@ -107,3 +115,4 @@ theme:
   canvas_stark: 0
   easy_email_theme: 0
   mercury: 0
+  bcl_canvas: 0
