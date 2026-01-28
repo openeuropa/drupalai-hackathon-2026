@@ -1,0 +1,11 @@
+dashboard:
+  version: 1.x
+  css:
+    theme:
+      css/index.css: {}
+  js:
+    js/index.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/once

@@ -1,0 +1,7 @@
+ai_elvis.dashboard:
+  path: '/admin/content/dashboard'
+  defaults:
+    _controller: '\Drupal\ai_elvis\Controller\DashboardController::content'
+    _title: 'Dashboard'
+  requirements:
+    _permission: 'access content'

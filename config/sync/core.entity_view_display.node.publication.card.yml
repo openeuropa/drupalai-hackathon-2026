@@ -1,0 +1,45 @@
+uuid: 11634531-5792-4aeb-94f6-a0528505c313
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.publication.field_content
+    - field.field.node.publication.field_description
+    - field.field.node.publication.field_featured_image
+    - field.field.node.publication.field_metatags
+    - field.field.node.publication.field_tags
+    - node.type.publication
+  module:
+    - user
+id: node.publication.card
+targetEntityType: node
+bundle: publication
+mode: card
+content:
+  field_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_featured_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: 16_9_medium
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_content: true
+  field_metatags: true
+  field_tags: true
+  search_api_excerpt: true

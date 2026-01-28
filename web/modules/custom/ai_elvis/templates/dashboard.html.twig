@@ -1,0 +1,339 @@
+{% macro chart(value) %}
+  {% set label = 'Needs Work' %}
+  {% if value < 20 %}
+    {% set color = '--error' %}
+  {% elseif value < 50 %}
+    {% set color = '--warning' %}
+  {% elseif value < 80 %}
+    {% set color = '--secondary-140' %}
+  {% else %}
+    {% set color = '--success' %}
+    {% set label = 'Excellent' %}
+  {% endif %}
+  {% set dashoffset = (169 - (1.69 * value))|round %}
+  <div class="relative inline-flex items-center justify-center">
+    <svg width="60" height="60" class="transform -rotate-90">
+      <circle cx="30" cy="30" r="27" fill="none" stroke="hsl(var(--dark-10))" stroke-width="6"></circle>
+      <circle cx="30" cy="30" r="27" fill="none" stroke="hsl(var({{ color }}))" stroke-width="6" stroke-dasharray="169.64600329384882" stroke-dashoffset="{{ dashoffset }}" stroke-linecap="round" class="transition-all duration-500"></circle>
+    </svg>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <span class="text-sm font-bold" style="color: hsl(var({{ color }}));">{{ value }}</span>
+    </div>
+  </div>
+  <div class="text-xs font-medium text-center" style="color: hsl(var({{ color }}));">
+    {{ label }}
+  </div>
+{% endmacro %}
+
+{% macro short_icon(type) %}
+  {% if type == 'error' %}
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert h-4 w-4 text-error">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" x2="12" y1="8" y2="12"></line>
+    <line x1="12" x2="12.01" y1="16" y2="16"></line>
+  </svg>
+  {% else %}
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-big h-4 w-4 text-success">
+    <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+    <path d="m9 11 3 3L22 4"></path>
+  </svg>
+  {% endif %}
+{% endmacro %}
+
+<div class="min-h-screen bg-dark-5">
+  <header class="bg-primary text-primary-foreground">
+    <div class="container mx-auto px-6 py-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="dashboard__logo">
+            <img src="{{ base_path }}/modules/custom/ai_elvis/images/dashboard_logo.png" width="100px" />
+          </div>
+          <div class="h-8 w-px bg-primary-80/30"></div>
+          <h1 class="dashboard__header-text">SEO Optimization Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right"><p class="font-semibold">David Kielemoes</p>
+            <p class="text-sm text-primary-40"></p></div>
+          <span
+            class="relative flex shrink-0 overflow-hidden rounded-full h-12 w-12 border-2 border-secondary"><img
+              class="aspect-square h-full w-full" alt="Elena Müller"
+              src="https://st4.depositphotos.com/9998432/22597/v/450/depositphotos_225976914-stock-illustration-person-gray-photo-placeholder-man.jpg"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <div class="lg:col-span-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="stat-widget animate-fade-in">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="stat-label">Average SEO Score</p>
+                <p class="stat-value">76%</p>
+              </div>
+              <div class="h-12 w-12 rounded-full bg-primary-10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up h-6 w-6 text-primary">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-2 h-2 bg-dark-10 rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 76%;"></div>
+            </div>
+          </div>
+          <div class="stat-widget animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="stat-label">Published This Week</p>
+                <p class="stat-value">12</p>
+              </div>
+              <div class="h-12 w-12 rounded-full bg-success-5 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check h-6 w-6 text-success">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                  <path d="m9 15 2 2 4-4"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs text-muted-foreground mt-2">+3 from last week</p>
+          </div>
+          <div class="stat-widget animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="stat-label">SEO Fixes Made</p>
+                <p class="stat-value">28</p>
+              </div>
+              <div class="h-12 w-12 rounded-full bg-secondary-20 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench h-6 w-6 text-secondary-180">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs text-muted-foreground mt-2">Great progress!</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-1">
+        <div class="ecl-card p-6 bg-gradient-to-br from-primary-5 to-primary-10 border-primary-20 animate-fade-in">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0">
+              <div class="h-10 w-10 rounded-full bg-primary flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-quote h-5 w-5 text-primary-foreground">
+                  <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="flex-1">
+              <blockquote class="text-lg font-medium text-foreground italic">"In
+                varietate concordia"
+              </blockquote>
+              <p class="text-sm text-muted-foreground mt-1">(United in diversity)</p>
+              <footer class="mt-3 text-sm text-primary font-medium">— European Union motto</footer>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-primary-20">
+            <p class="text-xs text-muted-foreground">✨ Daily inspiration from European heritage</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ecl-card p-4 mb-6">
+      <div class="flex items-center gap-4">
+        <div class="relative flex-1 max-w-xl">
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="text" class="flex w-full rounded-md border px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10 pr-4 h-11 bg-background border-dark-20 focus:border-primary focus:ring-primary" placeholder="Search publications..." value="">
+          </div>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-2 bg-warning-5 border border-warning/20 rounded-sm">
+          <div class="h-6 w-6 rounded-full bg-warning flex items-center justify-center">
+            <span class="text-xs font-bold text-white">2</span>
+          </div>
+          <span class="text-sm text-foreground">Similar nodes need attention</span>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-foreground">Publications<span class="text-sm font-normal text-muted-foreground ml-2">(sorted by SEO score, lowest first)</span></h2>
+        <span class="text-sm text-muted-foreground">{{ publications|length }} items</span>
+      </div>
+      {% for publication in publications %}
+      <div style="animation-delay: {{ loop.index0 * 0.05 }}s;">
+        <div class="ecl-card overflow-hidden animate-fade-in">
+          <div class="p-4 flex items-center gap-4">
+            <div class="flex-shrink-0 w-16 h-16 rounded-sm overflow-hidden bg-dark-10">
+              {% if publication.image_url %}
+              <img src="{{ publication.image_url }}" alt="{{ publication.title }}" class="w-full h-full object-cover">
+              {% else %}
+              <div class="w-full h-full flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-6 w-6 text-dark-40">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                  <path d="M10 9H8"></path>
+                  <path d="M16 13H8"></path>
+                  <path d="M16 17H8"></path>
+                </svg>
+              </div>
+              {% endif %}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-semibold text-foreground truncate">{{ publication.title }}</h3>
+              <p class="text-sm text-muted-foreground truncate mt-0.5">{{ publication.summary|default('No summary available') }}</p>
+              <div class="flex items-center gap-3 mt-2"><span class="text-xs text-muted-foreground">{{ publication.date }}</span></div>
+            </div>
+            <div class="flex-shrink-0 flex items-center gap-4">
+              <div class="flex-1">
+                {{ _self.chart(publication.score|default(100)) }}
+              </div>
+              <button
+                class="dashboard__collapse-button inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3 gap-2 collapse-button"
+                data-target="details-{{ loop.index }}">
+                Details
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     class="lucide lucide-chevron-down h-4 w-4">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="details-{{ loop.index }}" class="border-t border-border bg-dark-5 p-6 animate-accordion-down" style="display: none;">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <h4 class="font-semibold text-foreground flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe h-4 w-4 text-primary">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
+                  </svg>
+                  SEO Analysis
+                </h4>
+                <div class="space-y-3">
+                  <div class="p-3 rounded-sm {% if publication.schema_score < 1 %}bg-error-5{% else %}bg-success-5{% endif %}">
+                    <div class="flex items-center gap-2">
+                      {% if publication.schema_score < 1 %}
+                        {{ _self.short_icon('error') }}
+                      {% else %}
+                        {{ _self.short_icon('success') }}
+                      {% endif %}
+                      <span class="font-medium text-sm">Schema.org Markup</span>
+                    </div>
+                    {{ publication.schema }}
+                  </div>
+                  <div class="p-3 rounded-sm {% if publication.metatags_score < 1 %}bg-error-5{% else %}bg-success-5{% endif %}">
+                    <div class="flex items-center gap-2">
+                      {% if publication.metatags_score < 1 %}
+                      {{ _self.short_icon('error') }}
+                      {% else %}
+                      {{ _self.short_icon('success') }}
+                      {% endif %}
+                      <span class="font-medium text-sm">Meta Tags</span>
+                    </div>
+                    <div class="mt-2 space-y-1">
+                      {{ publication.metatags }}
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-sm {% if publication.taxonomy_score < 1 %}bg-error-5{% else %}bg-success-5{% endif %}">
+                    <div class="flex items-center gap-2">
+                      {% if publication.taxonomy_score < 1 %}
+                        {{ _self.short_icon('error') }}
+                      {% else %}
+                        {{ _self.short_icon('success') }}
+                      {% endif %}
+                      <span class="font-medium text-sm">Content Tags</span>
+                    </div>
+                    <div class="mt-2 space-y-1">
+                      {{ publication.taxonomy.title }}
+                      {% if publication.taxonomy.suggestions %}
+                      <div class="flex items-center gap-1 text-xs text-warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb h-3 w-3">
+                          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                          <path d="M9 18h6"></path>
+                          <path d="M10 22h4"></path>
+                        </svg>
+                        <span>Suggested Tags:</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1 mt-1">
+                        {{ publication.taxonomy.suggestions }}
+                      </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <h4 class="font-semibold text-foreground flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2 h-4 w-4 text-primary">
+                    <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+                    <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+                    <line x1="8" x2="16" y1="12" y2="12"></line>
+                  </svg>
+                  Link Analysis
+                </h4>
+                <div class="p-3 rounded-sm bg-success-5">
+                  <div class="flex items-center gap-2">
+                    {{ _self.short_icon('success') }}
+                    <span class="font-medium text-sm">Broken Links</span>
+                  </div>
+                  <p class="text-xs text-muted-foreground mt-1">No broken links detected</p>
+                </div>
+                <div class="p-3 rounded-sm bg-error-5">
+                  <div class="flex items-center gap-2">
+                    {{ _self.short_icon('error') }}
+                    <span class="font-medium text-sm">Domain Backlinks</span>
+                    {{ publication.backlinks }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-border flex justify-end">
+              <a href="{{ publication.edit_link }}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground h-10 px-4 py-2 ecl-button-primary gap-2 hover:text-primary-foreground">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-pen h-4 w-4">
+                  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path>
+                </svg>
+                Edit Publication
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+  <footer class="bg-primary text-primary-foreground mt-12">
+    <div class="container mx-auto px-6 py-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="dashboard__logo">
+            <img src="{{ base_path }}/modules/custom/ai_elvis/images/dashboard_logo.png" width="100px" />
+          </div>
+          <span class="text-sm text-primary-40">AI-Powered SEO Optimization Dashboard</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
