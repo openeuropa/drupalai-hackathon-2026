@@ -1,7 +1,17 @@
 {
-    "_hash": "d79639641d4d0fed6a424950536f5b0c3d65a4d1852b28c9f684501f3a17b796",
+    "_hash": "da137ce52ec0d7b9ead4cc466c11f280ef3058f9abbe9d1f3a5b28f240d28138",
     "patches": {
         "drupal/core": [
+            {
+                "package": "drupal/core",
+                "description": "#3398033: Remove mentions of assert.active",
+                "url": "patches/drupal/core/244d64aa22f70314cf8dbfd9471a4266114bf4ed.patch",
+                "sha256": "72e1a195651660212d83ec9c7e72ef14c17fcf05147576fd664e9b65cb59bbb3",
+                "depth": 2,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
             {
                 "package": "drupal/core",
                 "description": "#3564735: Synthetic service (kernel) error during non-interactive install from existing config in Drupal 11.3",
@@ -17,8 +27,8 @@
             {
                 "package": "drupal/canvas",
                 "description": "#3568950: Let the agent know that the tools were succesful",
-                "url": "https://git.drupalcode.org/project/canvas/-/merge_requests/493.patch",
-                "sha256": "e0fd9587ebcd9dc70843374473a1026c2c8cccece310de558959b3132822ca9d",
+                "url": "patches/drupal/canvas/493.patch",
+                "sha256": "4b28a921ad31bcc557693a46064b298b6ef0a80f397c763009f652289b554925",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

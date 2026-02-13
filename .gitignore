@@ -1,3 +1,5 @@
+/.devpanel/salt.txt
+/logs/*
 /.env
 /behat.yml
 .idea
@@ -77,7 +79,6 @@ bower_components
 
 # Ignore local service overrides.
 /web/sites/local.services.yml
-drush/drush.yml
 .editorconfig
 .gitattributes
 .pnpm-store
