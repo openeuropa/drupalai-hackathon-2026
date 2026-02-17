@@ -1,0 +1,78 @@
+uuid: b29ea5d8-709a-4fa9-a26f-bb56a22795c8
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 7THpfbb_R-KdhIhSz0X1uQKlcUZezYPyjuW3TbvVUsA
+id: entity_save
+label: 'Entity Save'
+description: 'Create or update Drupal entities'
+category: processing
+icon: 'mdi:content-save'
+plugin_version: 1.0.0
+enabled: true
+parameters:
+  allowed_fields:
+    configurable: true
+    connectable: false
+    required: false
+    default: {  }
+  bundle:
+    configurable: true
+    connectable: false
+    required: false
+  entity_id:
+    configurable: false
+    connectable: true
+    required: false
+  entity_type:
+    configurable: true
+    connectable: false
+    required: false
+    default: node
+  new_revision:
+    configurable: false
+    connectable: false
+    required: false
+    default: true
+  revision_log_message:
+    configurable: true
+    connectable: true
+    required: false
+  values:
+    configurable: false
+    connectable: true
+    required: false
+    default: {  }
+outputs:
+  bundle:
+    exposed: false
+  changed:
+    exposed: false
+  created:
+    exposed: false
+  entity:
+    exposed: true
+  entity_id:
+    exposed: false
+  entity_type:
+    exposed: false
+  is_new:
+    exposed: false
+  label:
+    exposed: false
+  revision_id:
+    exposed: true
+  skipped_fields:
+    exposed: false
+  uuid:
+    exposed: false
+tags: {  }
+executor_plugin: 'flowdrop_node_processor:entity_save'
+visual_type: default
+supported_visual_types:
+  - default
+  - simple
+  - square
+unified_input_exposed: false
+unified_output_exposed: false
